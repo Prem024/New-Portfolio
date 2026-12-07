@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, CheckCircle2, AlertCircle, Copy, Check, Github, Linkedin, MapPin } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
-import { submitContactMessage } from '../../lib/api';
+
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -11,6 +12,7 @@ export const Contact: React.FC = () => {
     subject: '',
     message: '',
   });
+  const [botcheck, setBotcheck] = useState(false);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState('');
@@ -36,29 +38,63 @@ export const Contact: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError('');
+    setIsSuccess(false);
     const validationErrors = validate();
     setErrors(validationErrors);
 
-    if (Object.keys(validationErrors).length === 0) {
-      setIsSubmitting(true);
-      try {
-        await submitContactMessage({
+    if (Object.keys(validationErrors).length !== 0) {
+      return;
+    }
+
+    if (botcheck) {
+      return;
+    }
+
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY?.trim();
+    if (!accessKey) {
+      setSubmitError(
+        'Contact form is not configured yet. Please add VITE_WEB3FORMS_KEY to your environment variables or email directly.'
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
           name: formData.name.trim(),
           email: formData.email.trim(),
           subject: formData.subject.trim(),
           message: formData.message.trim(),
-        });
-        setIsSuccess(true);
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      } catch (err) {
-        setSubmitError(
-          err instanceof Error
-            ? err.message
-            : 'Unable to send message right now. Please try again or email directly.'
+          from_name: 'Portfolio Contact Form',
+          botcheck,
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result?.success) {
+        throw new Error(
+          result?.message || 'Unable to send message right now. Please try again or email directly.'
         );
-      } finally {
-        setIsSubmitting(false);
       }
+
+      setIsSuccess(true);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setBotcheck(false);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send message right now. Please try again or email directly.'
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -197,6 +233,19 @@ export const Contact: React.FC = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                  {/* Hidden Web3Forms Botcheck Field */}
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    checked={botcheck}
+                    onChange={(e) => setBotcheck(e.target.checked)}
+                    className="hidden"
+                    style={{ display: 'none' }}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                  />
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {/* Name Field */}
                     <div className="space-y-1.5">
@@ -205,6 +254,7 @@ export const Contact: React.FC = () => {
                       </label>
                       <input
                         id="name"
+                        name="name"
                         type="text"
                         placeholder="e.g. Your Name"
                         value={formData.name}
@@ -233,6 +283,7 @@ export const Contact: React.FC = () => {
                       </label>
                       <input
                         id="email"
+                        name="email"
                         type="email"
                         placeholder="abc@gmail.com"
                         value={formData.email}
@@ -262,6 +313,7 @@ export const Contact: React.FC = () => {
                     </label>
                     <input
                       id="subject"
+                      name="subject"
                       type="text"
                       placeholder="Project Inquiry / Full-Stack Collaboration"
                       value={formData.subject}
@@ -290,6 +342,7 @@ export const Contact: React.FC = () => {
                     </label>
                     <textarea
                       id="message"
+                      name="message"
                       rows={4}
                       placeholder="Tell me about your project, timeline, and architectural requirements..."
                       value={formData.message}
@@ -329,7 +382,7 @@ export const Contact: React.FC = () => {
                       {isSubmitting ? (
                         <span className="inline-flex items-center gap-2">
                           <span className="w-3 h-3 rounded-full border-2 border-white dark:border-black border-t-transparent animate-spin" />
-                          Sending Message...
+                          Sending...
                         </span>
                       ) : (
                         <>
