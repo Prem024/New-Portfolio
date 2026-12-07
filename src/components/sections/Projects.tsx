@@ -67,16 +67,6 @@ export const Projects: React.FC = () => {
           >
             Open Source ({PROJECTS.filter((p) => p.githubUrl && !p.isEnterprise).length})
           </button>
-          <button
-            onClick={() => setFilter('concept')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
-              filter === 'concept'
-                ? 'bg-white text-black font-semibold shadow-sm'
-                : 'text-zinc-400 hover:text-white'
-            }`}
-          >
-            AI Concept ({PROJECTS.filter((p) => p.isConcept).length})
-          </button>
         </div>
       </div>
 
