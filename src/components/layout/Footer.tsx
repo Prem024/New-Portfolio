@@ -1,12 +1,12 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Lock, Mail } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 
 interface FooterProps {
   onOpenMessages?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenMessages }) => {
+export const Footer: React.FC<FooterProps> = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenMessages }) => {
             <Mail className="w-3.5 h-3.5" />
             Email
           </a>
-          <span className="hidden sm:inline text-[#CBD5E1] dark:text-zinc-700">|</span>
+          {/* <span className="hidden sm:inline text-[#CBD5E1] dark:text-zinc-700">|</span>
           <a
             href="/messages"
             onClick={(e) => {
@@ -67,7 +67,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenMessages }) => {
           >
             <Lock className="w-3.5 h-3.5" />
             Messages
-          </a>
+          </a> */}
         </div>
 
         {/* Copyright & Back to Top */}

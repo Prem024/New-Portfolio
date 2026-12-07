@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Send, CheckCircle2, AlertCircle, Copy, Check, Github, Linkedin, MapPin } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 
+const EMAILJS_ENDPOINT = 'https://api.emailjs.com/api/v1.0/email/send';
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 export const Contact: React.FC = () => {
@@ -50,38 +51,75 @@ export const Contact: React.FC = () => {
       return;
     }
 
-    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY?.trim();
-    if (!accessKey) {
+    const emailJsServiceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+    const emailJsTemplateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+    const emailJsPublicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+    const useEmailJs = Boolean(emailJsServiceId && emailJsTemplateId && emailJsPublicKey);
+    const web3FormsKey = import.meta.env.VITE_WEB3FORMS_KEY?.trim();
+
+    if (!useEmailJs && !web3FormsKey) {
       setSubmitError(
-        'Contact form is not configured yet. Please add VITE_WEB3FORMS_KEY to your environment variables or email directly.'
+        'Contact form is not configured yet. Please add your EmailJS or Web3Forms environment variables.'
       );
       return;
     }
 
     setIsSubmitting(true);
     try {
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          subject: formData.subject.trim(),
-          message: formData.message.trim(),
-          from_name: 'Portfolio Contact Form',
-          botcheck,
-        }),
-      });
+      if (useEmailJs) {
+        const response = await fetch(EMAILJS_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            service_id: emailJsServiceId,
+            template_id: emailJsTemplateId,
+            user_id: emailJsPublicKey,
+            template_params: {
+              name: formData.name.trim(),
+              email: formData.email.trim(),
+              from_name: formData.name.trim(),
+              from_email: formData.email.trim(),
+              reply_to: formData.email.trim(),
+              subject: formData.subject.trim(),
+              title: formData.subject.trim(),
+              time: new Date().toLocaleString(),
+              message: formData.message.trim(),
+            },
+          }),
+        });
 
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result?.success) {
-        throw new Error(
-          result?.message || 'Unable to send message right now. Please try again or email directly.'
-        );
+        if (!response.ok) {
+          const errorText = await response.text().catch(() => '');
+          throw new Error(
+            errorText || 'Unable to send message right now. Please try again or email directly.'
+          );
+        }
+      } else {
+        const response = await fetch(WEB3FORMS_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            subject: formData.subject.trim(),
+            message: formData.message.trim(),
+            from_name: 'Portfolio Contact Form',
+            botcheck,
+          }),
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result?.success) {
+          throw new Error(
+            result?.message || 'Unable to send message right now. Please try again or email directly.'
+          );
+        }
       }
 
       setIsSuccess(true);
