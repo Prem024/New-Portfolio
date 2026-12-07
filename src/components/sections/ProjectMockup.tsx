@@ -220,34 +220,34 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({ type }) => {
         </div>
 
         {/* Inventory Metrics */}
-        <div className="relative z-10 grid grid-cols-3 gap-2 my-3">
-          <div className="p-2.5 rounded-lg bg-[#FFFFFF] dark:bg-white/[0.03] border border-[#E2E8F0] dark:border-white/[0.06] shadow-sm dark:shadow-none">
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2 my-3">
+          <div className="p-2.5 rounded-lg bg-[#FFFFFF] dark:bg-white/[0.03] border border-[#E2E8F0] dark:border-white/[0.06] shadow-sm dark:shadow-none min-w-0">
             <p className="text-[10px] font-mono text-[#475569] dark:text-zinc-400">STOCK IN/OUT</p>
-            <p className="text-sm sm:text-base font-bold font-mono text-[#0F172A] dark:text-white mt-0.5">AUTO-ADJUST</p>
+            <p className="text-sm sm:text-base font-bold font-mono text-[#0F172A] dark:text-white mt-0.5 truncate">AUTO-ADJUST</p>
             <span className="text-[9px] text-[#059669] dark:text-emerald-400 font-medium">Atomic Mutation</span>
           </div>
-          <div className="p-2.5 rounded-lg bg-[#FFFFFF] dark:bg-white/[0.03] border border-[#E2E8F0] dark:border-white/[0.06] shadow-sm dark:shadow-none">
+          <div className="p-2.5 rounded-lg bg-[#FFFFFF] dark:bg-white/[0.03] border border-[#E2E8F0] dark:border-white/[0.06] shadow-sm dark:shadow-none min-w-0">
             <p className="text-[10px] font-mono text-[#475569] dark:text-zinc-400">LOW-STOCK ALERT</p>
-            <p className="text-sm sm:text-base font-bold font-mono text-amber-600 dark:text-amber-400 mt-0.5">MONITORED</p>
+            <p className="text-sm sm:text-base font-bold font-mono text-amber-600 dark:text-amber-400 mt-0.5 truncate">MONITORED</p>
             <span className="text-[9px] text-[#475569] dark:text-zinc-400">Threshold: 15 units</span>
           </div>
-          <div className="p-2.5 rounded-lg bg-[#FFFFFF] dark:bg-white/[0.03] border border-[#E2E8F0] dark:border-white/[0.06] shadow-sm dark:shadow-none">
+          <div className="p-2.5 rounded-lg bg-[#FFFFFF] dark:bg-white/[0.03] border border-[#E2E8F0] dark:border-white/[0.06] shadow-sm dark:shadow-none min-w-0">
             <p className="text-[10px] font-mono text-[#475569] dark:text-zinc-400">SUPPLIER SYNC</p>
-            <p className="text-sm sm:text-base font-bold font-mono text-cyan-700 dark:text-cyan-400 mt-0.5">CONNECTED</p>
+            <p className="text-sm sm:text-base font-bold font-mono text-cyan-700 dark:text-cyan-400 mt-0.5 truncate">CONNECTED</p>
             <span className="text-[9px] text-[#475569] dark:text-zinc-400">CRUD Active</span>
           </div>
         </div>
 
         {/* Live Transaction Stream */}
         <div className="relative z-10 bg-[#FFFFFF] dark:bg-black/40 rounded-lg p-2.5 border border-[#E2E8F0] dark:border-white/[0.04] font-mono text-[11px] space-y-1.5 text-[#475569] dark:text-zinc-400 shadow-sm dark:shadow-none">
-          <div className="flex items-center justify-between text-[10px] text-[#475569] dark:text-zinc-400">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-[#475569] dark:text-zinc-400">
             <span>[API: Express / MongoDB Mongoose]</span>
             <span className="text-[#059669] dark:text-emerald-400 font-medium">200 OK</span>
           </div>
-          <div className="text-[#0F172A] dark:text-zinc-300">
+          <div className="text-[#0F172A] dark:text-zinc-300 break-all sm:break-normal">
             POST /api/stock/transaction {"{ type: 'stock_out', qty: 24 }"}
           </div>
-          <div className="text-[10px] text-[#475569] dark:text-zinc-400 flex items-center justify-between">
+          <div className="text-[10px] text-[#475569] dark:text-zinc-400 flex flex-wrap items-center justify-between gap-1">
             <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400">
               <AlertTriangle className="w-3 h-3" /> Auto reorder trigger active
             </span>

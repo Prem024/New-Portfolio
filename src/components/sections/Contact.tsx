@@ -71,32 +71,32 @@ export const Contact: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF] dark:bg-[#070708] border-t border-[#E2E8F0] dark:border-white/[0.06] transition-colors duration-300"
+      className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF] dark:bg-[#070708] border-t border-[#E2E8F0] dark:border-white/[0.06] overflow-x-clip transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#059669]/10 dark:bg-white/[0.04] border border-[#059669]/20 dark:border-white/[0.08] text-xs font-mono text-[#059669] dark:text-[#10b981] mb-3">
             <span>CONNECT</span>
             <span className="text-[#94A3B8] dark:text-zinc-600">/</span>
             <span>GET IN TOUCH</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-tight">
             Have an idea? Let&apos;s build something meaningful.
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[#475569] dark:text-zinc-400">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-[#475569] dark:text-zinc-400">
             I&apos;m always interested in connecting with developers, teams, and people building interesting products.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Contact Info & Direct Links (5 cols) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-5 space-y-8"
+            className="lg:col-span-5 min-w-0 space-y-6 sm:space-y-8"
           >
             {/* Quick Contact Card */}
             <div className="rounded-2xl bg-[#FFFFFF] dark:bg-[#0c0d11] border border-[#E2E8F0] dark:border-white/[0.08] p-6 space-y-6 shadow-sm dark:shadow-none">
@@ -176,9 +176,9 @@ export const Contact: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-7"
+            className="lg:col-span-7 min-w-0"
           >
-            <div className="rounded-2xl bg-[#FFFFFF] dark:bg-[#0c0d11] border border-[#E2E8F0] dark:border-white/[0.08] p-6 sm:p-8 shadow-sm dark:shadow-none">
+            <div className="rounded-2xl bg-[#FFFFFF] dark:bg-[#0c0d11] border border-[#E2E8F0] dark:border-white/[0.08] p-5 sm:p-8 shadow-sm dark:shadow-none">
               {isSuccess ? (
                 <div className="py-12 flex flex-col items-center text-center space-y-4">
                   <div className="w-12 h-12 rounded-full bg-[#059669]/10 dark:bg-[#10b981]/10 border border-[#059669]/20 dark:border-[#10b981]/20 flex items-center justify-center text-[#059669] dark:text-[#10b981]">

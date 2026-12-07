@@ -16,7 +16,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -35,14 +35,23 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl bg-[#FFFFFF] dark:bg-[#0d0e12] border border-[#E2E8F0] dark:border-white/10 shadow-2xl text-[#0F172A] dark:text-white overflow-hidden"
           >
             {/* Action Bar */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] dark:border-white/10 bg-[#F8FAFC] dark:bg-[#070708]/70">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#059669] dark:bg-[#10b981]" />
-                <span className="font-mono text-xs uppercase tracking-wider text-[#0F172A] dark:text-zinc-300">
-                  Prem Nanda — Professional Resume
-                </span>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#E2E8F0] dark:border-white/10 bg-[#F8FAFC] dark:bg-[#070708]/70">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#059669] dark:bg-[#10b981] shrink-0" />
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#0F172A] dark:text-zinc-300 truncate">
+                    Prem Nanda — Professional Resume
+                  </span>
+                </div>
+                <button
+                  onClick={onClose}
+                  aria-label="Close resume"
+                  className="p-1.5 rounded-lg text-[#475569] dark:text-zinc-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-[#E2E8F0]/50 dark:hover:bg-white/10 transition-colors sm:hidden shrink-0"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={PERSONAL_INFO.resumeUrl || '/Prem_Nanda_Resume.pdf'}
                   download="Prem_Nanda_Resume.pdf"
@@ -70,7 +79,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 </a>
                 <button
                   onClick={onClose}
-                  className="p-1.5 rounded-lg text-[#475569] dark:text-zinc-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-[#E2E8F0]/50 dark:hover:bg-white/10 transition-colors ml-2"
+                  aria-label="Close resume"
+                  className="hidden sm:inline-flex p-1.5 rounded-lg text-[#475569] dark:text-zinc-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-[#E2E8F0]/50 dark:hover:bg-white/10 transition-colors ml-2"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -78,7 +88,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             </div>
 
             {/* Resume Content Body */}
-            <div className="flex-1 overflow-y-auto p-6 sm:p-10 space-y-8 bg-[#FFFFFF] dark:bg-[#0a0b0e]">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-8 md:p-10 space-y-6 sm:space-y-8 bg-[#FFFFFF] dark:bg-[#0a0b0e]">
               {/* Header */}
               <div className="border-b border-[#E2E8F0] dark:border-white/10 pb-6">
                 <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">

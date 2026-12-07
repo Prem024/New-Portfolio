@@ -446,7 +446,7 @@ export const MessagesPage: React.FC<MessagesPageProps> = ({ onNavigateHome }) =>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Message List (5 cols) */}
-            <div className="lg:col-span-5 rounded-2xl bg-[#FFFFFF] dark:bg-[#0c0d11] border border-[#E2E8F0] dark:border-white/[0.08] overflow-hidden divide-y divide-[#E2E8F0] dark:divide-white/[0.06] max-h-[70vh] overflow-y-auto shadow-sm dark:shadow-none">
+            <div className="lg:col-span-5 rounded-2xl bg-[#FFFFFF] dark:bg-[#0c0d11] border border-[#E2E8F0] dark:border-white/[0.08] overflow-hidden divide-y divide-[#E2E8F0] dark:divide-white/[0.06] max-h-[45vh] lg:max-h-[70vh] overflow-y-auto shadow-sm dark:shadow-none">
               {messages.map((msg) => {
                 const isSelected = msg.id === selectedMessage?.id;
                 return (
@@ -496,11 +496,11 @@ export const MessagesPage: React.FC<MessagesPageProps> = ({ onNavigateHome }) =>
             </div>
 
             {/* Selected Message Detail (7 cols) */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 min-w-0">
               {selectedMessage ? (
-                <div className="rounded-2xl bg-[#FFFFFF] dark:bg-[#0c0d11] border border-[#E2E8F0] dark:border-white/[0.08] p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
+                <div className="rounded-2xl bg-[#FFFFFF] dark:bg-[#0c0d11] border border-[#E2E8F0] dark:border-white/[0.08] p-5 sm:p-8 space-y-6 shadow-sm dark:shadow-none">
                   <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-[#E2E8F0] dark:border-white/[0.06]">
-                    <div className="space-y-2">
+                    <div className="space-y-2 min-w-0">
                       <div className="flex items-center gap-2">
                         <span
                           className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${

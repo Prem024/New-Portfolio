@@ -7,22 +7,22 @@ export const About: React.FC = () => {
   return (
     <section
       id="about"
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF] dark:bg-[#070708] border-t border-[#E2E8F0] dark:border-white/[0.06] transition-colors duration-300"
+      className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF] dark:bg-[#070708] border-t border-[#E2E8F0] dark:border-white/[0.06] overflow-x-clip transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#059669]/10 dark:bg-white/[0.04] border border-[#059669]/20 dark:border-white/[0.08] text-xs font-mono text-[#059669] dark:text-[#10b981] mb-3">
             <span>PROFILE</span>
             <span className="text-[#94A3B8] dark:text-zinc-600">/</span>
             <span>BACKGROUND</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
             A Little About Me
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10">
           {/* Left Column: Narrative (7 cols) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -89,17 +89,17 @@ export const About: React.FC = () => {
               </div>
 
               <div className="space-y-3 text-xs font-mono text-[#475569] dark:text-zinc-300">
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#F8FAFC] dark:bg-white/[0.02] border border-[#E2E8F0]/60 dark:border-transparent">
+                <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[#F8FAFC] dark:bg-white/[0.02] border border-[#E2E8F0]/60 dark:border-transparent">
                   <span className="text-[#475569] dark:text-zinc-400">Current Base</span>
-                  <span className="text-[#0F172A] dark:text-white font-medium">Ahmedabad, Gujarat, India</span>
+                  <span className="text-[#0F172A] dark:text-white font-medium text-right">Ahmedabad, Gujarat, India</span>
                 </div>
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#F8FAFC] dark:bg-white/[0.02] border border-[#E2E8F0]/60 dark:border-transparent">
+                <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[#F8FAFC] dark:bg-white/[0.02] border border-[#E2E8F0]/60 dark:border-transparent">
                   <span className="text-[#475569] dark:text-zinc-400">Status</span>
-                  <span className="text-[#059669] dark:text-emerald-400 font-semibold">Open for Freelance &amp; Teams</span>
+                  <span className="text-[#059669] dark:text-emerald-400 font-semibold text-right">Open for Freelance &amp; Teams</span>
                 </div>
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#F8FAFC] dark:bg-white/[0.02] border border-[#E2E8F0]/60 dark:border-transparent">
+                <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-[#F8FAFC] dark:bg-white/[0.02] border border-[#E2E8F0]/60 dark:border-transparent">
                   <span className="text-[#475569] dark:text-zinc-400">Timezone</span>
-                  <span className="text-[#0F172A] dark:text-white font-medium">IST (UTC +5:30)</span>
+                  <span className="text-[#0F172A] dark:text-white font-medium text-right">IST (UTC +5:30)</span>
                 </div>
               </div>
             </div>

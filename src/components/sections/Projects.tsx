@@ -20,27 +20,27 @@ export const Projects: React.FC = () => {
   return (
     <section
       id="work"
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] dark:bg-[#070708] border-t border-[#E2E8F0] dark:border-white/[0.06] transition-colors duration-300"
+      className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] dark:bg-[#070708] border-t border-[#E2E8F0] dark:border-white/[0.06] overflow-x-clip transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 sm:mb-12">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#059669]/10 dark:bg-white/[0.04] border border-[#059669]/20 dark:border-white/[0.08] text-xs font-mono text-[#059669] dark:text-[#10b981] mb-3">
               <span>PORTFOLIO</span>
               <span className="text-[#94A3B8] dark:text-zinc-600">/</span>
               <span>ENGINEERING PROJECTS</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
               Selected Work
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#475569] dark:text-zinc-400">
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-[#475569] dark:text-zinc-400">
               Real-world systems, enterprise backends, and full-stack MERN applications I&apos;ve engineered.
             </p>
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#FFFFFF] dark:bg-zinc-900/60 border border-[#E2E8F0] dark:border-white/[0.06] shadow-sm dark:shadow-none w-fit">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#FFFFFF] dark:bg-zinc-900/60 border border-[#E2E8F0] dark:border-white/[0.06] shadow-sm dark:shadow-none w-full sm:w-fit">
             <button
               onClick={() => setFilter('all')}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
@@ -86,7 +86,7 @@ export const Projects: React.FC = () => {
 
         {/* Projects List */}
         <AnimatePresence mode="popLayout">
-          <div className="space-y-12">
+          <div className="space-y-8 sm:space-y-12">
             {filteredProjects.map((project, index) => (
               <motion.div
                 key={project.id}
@@ -95,11 +95,11 @@ export const Projects: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="group relative rounded-2xl bg-[#FFFFFF] dark:bg-[#0c0d11] border border-[#E2E8F0] dark:border-white/[0.08] hover:border-[#CBD5E1] dark:hover:border-white/20 transition-all duration-300 p-6 sm:p-8 lg:p-10 shadow-sm hover:shadow-md dark:shadow-premium"
+                className="group relative rounded-2xl bg-[#FFFFFF] dark:bg-[#0c0d11] border border-[#E2E8F0] dark:border-white/[0.08] hover:border-[#CBD5E1] dark:hover:border-white/20 transition-all duration-300 p-5 sm:p-8 lg:p-10 shadow-sm hover:shadow-md dark:shadow-premium"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
                   {/* Project Info (Left: 7 cols) */}
-                  <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+                  <div className="lg:col-span-7 min-w-0 flex flex-col justify-between space-y-5 sm:space-y-6">
                     <div>
                       {/* Category, Number & Enterprise/Org Badge */}
                       <div className="flex flex-wrap items-center gap-2.5 mb-3">
@@ -221,7 +221,7 @@ export const Projects: React.FC = () => {
                   </div>
 
                   {/* Project Preview / Interactive Mockup (Right: 5 cols) */}
-                  <div className="lg:col-span-5 h-full">
+                  <div className="lg:col-span-5 min-w-0 h-full">
                     <div
                       className="cursor-pointer"
                       onClick={() => setSelectedProject(project)}

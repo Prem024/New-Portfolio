@@ -12,10 +12,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenMessages }) => {
   };
 
   return (
-    <footer className="border-t border-[#E2E8F0] dark:border-white/[0.08] bg-[#F8FAFC] dark:bg-[#070708] py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="border-t border-[#E2E8F0] dark:border-white/[0.08] bg-[#F8FAFC] dark:bg-[#070708] py-10 sm:py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
         {/* Identity */}
-        <div className="flex flex-col items-center md:items-start text-center md:text-left">
+        <div className="flex flex-col items-center lg:items-start">
           <div className="flex items-center gap-2">
             <span className="font-mono font-bold text-sm text-[#059669] dark:text-white">PN.</span>
             <span className="text-[#0F172A] dark:text-white font-semibold text-sm">{PERSONAL_INFO.name}</span>
@@ -26,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenMessages }) => {
         </div>
 
         {/* Social Links */}
-        <div className="flex items-center gap-6 text-xs font-mono text-[#475569] dark:text-zinc-400">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-6 text-xs font-mono text-[#475569] dark:text-zinc-400">
           <a
             href={PERSONAL_INFO.linkedin}
             target="_blank"
@@ -36,7 +36,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenMessages }) => {
             <Linkedin className="w-3.5 h-3.5 text-[#059669] dark:text-current" />
             LinkedIn
           </a>
-          <span className="text-[#CBD5E1] dark:text-zinc-700">|</span>
+          <span className="hidden sm:inline text-[#CBD5E1] dark:text-zinc-700">|</span>
           <a
             href={PERSONAL_INFO.github}
             target="_blank"
@@ -46,7 +46,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenMessages }) => {
             <Github className="w-3.5 h-3.5" />
             GitHub
           </a>
-          <span className="text-[#CBD5E1] dark:text-zinc-700">|</span>
+          <span className="hidden sm:inline text-[#CBD5E1] dark:text-zinc-700">|</span>
           <a
             href={`mailto:${PERSONAL_INFO.email}`}
             className="hover:text-[#0F172A] dark:hover:text-white transition-colors flex items-center gap-1.5"
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenMessages }) => {
             <Mail className="w-3.5 h-3.5" />
             Email
           </a>
-          <span className="text-[#CBD5E1] dark:text-zinc-700">|</span>
+          <span className="hidden sm:inline text-[#CBD5E1] dark:text-zinc-700">|</span>
           <a
             href="/messages"
             onClick={(e) => {
@@ -71,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenMessages }) => {
         </div>
 
         {/* Copyright & Back to Top */}
-        <div className="flex items-center gap-4 text-xs font-mono text-[#475569] dark:text-zinc-500">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs font-mono text-[#475569] dark:text-zinc-500">
           <span>&copy; 2026 {PERSONAL_INFO.name}. All rights reserved.</span>
           <button
             onClick={scrollToTop}

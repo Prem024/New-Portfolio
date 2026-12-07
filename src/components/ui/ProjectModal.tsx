@@ -16,7 +16,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -33,12 +33,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#FFFFFF] dark:bg-[#0e0f13] border border-[#E2E8F0] dark:border-white/10 p-6 sm:p-8 shadow-2xl text-[#0F172A] dark:text-white"
+            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto overscroll-contain rounded-2xl bg-[#FFFFFF] dark:bg-[#0e0f13] border border-[#E2E8F0] dark:border-white/10 p-4 sm:p-6 md:p-8 shadow-2xl text-[#0F172A] dark:text-white"
           >
             {/* Header */}
-            <div className="flex items-start justify-between pb-6 border-b border-[#E2E8F0] dark:border-white/10">
-              <div>
-                <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex items-start justify-between gap-3 pb-5 sm:pb-6 border-b border-[#E2E8F0] dark:border-white/10">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-xs uppercase tracking-widest text-[#059669] dark:text-[#10b981] px-2.5 py-1 rounded bg-[#059669]/10 dark:bg-[#10b981]/10 border border-[#059669]/20 dark:border-[#10b981]/20">
                     Project {project.number}
                   </span>
@@ -51,7 +51,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
                     </span>
                   )}
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight mt-3 text-[#0F172A] dark:text-white">
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight mt-3 text-[#0F172A] dark:text-white">
                   {project.name}
                 </h3>
                 {project.tagline && (
@@ -64,7 +64,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
               <button
                 onClick={onClose}
                 aria-label="Close modal"
-                className="p-2 rounded-lg text-[#475569] dark:text-zinc-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-[#F8FAFC] dark:hover:bg-white/5 transition-colors"
+                className="p-2 rounded-lg text-[#475569] dark:text-zinc-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-[#F8FAFC] dark:hover:bg-white/5 transition-colors shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>

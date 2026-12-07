@@ -22,26 +22,26 @@ export const Approach: React.FC = () => {
   return (
     <section
       id="approach"
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] dark:bg-[#070708] border-t border-[#E2E8F0] dark:border-white/[0.06] transition-colors duration-300"
+      className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#F8FAFC] dark:bg-[#070708] border-t border-[#E2E8F0] dark:border-white/[0.06] overflow-x-clip transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-10 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#059669]/10 dark:bg-white/[0.04] border border-[#059669]/20 dark:border-white/[0.08] text-xs font-mono text-[#059669] dark:text-[#10b981] mb-3">
             <span>PROCESS</span>
             <span className="text-[#94A3B8] dark:text-zinc-600">/</span>
             <span>METHODOLOGY</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
             My Development Approach
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[#475569] dark:text-zinc-400">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-[#475569] dark:text-zinc-400">
             A disciplined, four-stage engineering methodology turning abstract requirements into robust, high-performance software.
           </p>
         </div>
 
         {/* 4 Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {APPROACH_STEPS.map((step, index) => (
             <motion.div
               key={step.number}
