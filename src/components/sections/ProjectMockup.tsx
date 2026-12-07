@@ -1,5 +1,20 @@
 import React from 'react';
-import { Server, RefreshCw, HardDrive, ShieldCheck, Cpu, Package, AlertTriangle, BookOpen, MessageSquare } from 'lucide-react';
+import {
+  Server,
+  RefreshCw,
+  HardDrive,
+  ShieldCheck,
+  Cpu,
+  Package,
+  AlertTriangle,
+  BookOpen,
+  MessageSquare,
+  Activity,
+  Database,
+  FileCheck2,
+  Clock,
+  Landmark,
+} from 'lucide-react';
 
 interface ProjectMockupProps {
   type: 'finance' | 'loan-lead' | 'grocery-stock' | 'techtales' | 'estate-ai';
@@ -10,56 +25,119 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({ type }) => {
   if (type === 'finance') {
     return (
       <div className="relative w-full h-full min-h-[280px] bg-[#0c0d11] rounded-xl border border-white/[0.08] p-4 flex flex-col justify-between overflow-hidden group">
-        <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
-        
-        {/* Terminal Header */}
+        {/* Subtle grid & ambient glass glow */}
+        <div className="absolute inset-0 bg-grid-pattern opacity-25 pointer-events-none" />
+        <div className="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-emerald-500/[0.07] blur-3xl pointer-events-none transition-opacity duration-500 group-hover:opacity-100 opacity-70" />
+        <div className="absolute -bottom-16 -left-16 w-44 h-44 rounded-full bg-cyan-500/[0.06] blur-3xl pointer-events-none" />
+
+        {/* Minimal Header */}
         <div className="relative z-10 flex items-center justify-between border-b border-white/[0.06] pb-3">
           <div className="flex items-center gap-2">
-            <div className="flex gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-500/40" />
-              <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/40" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/40" />
+            <div className="w-6 h-6 rounded-md bg-white/[0.04] border border-white/[0.08] flex items-center justify-center">
+              <Landmark className="w-3.5 h-3.5 text-emerald-400" />
             </div>
-            <span className="text-[11px] font-mono text-zinc-400 ml-2">trk_finance.system/ledger</span>
+            <span className="text-[11px] font-mono text-zinc-400 tracking-tight">
+              trk_finance.system/ledger
+            </span>
           </div>
-          <div className="flex items-center gap-2 font-mono text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+          <div className="flex items-center gap-1.5 font-mono text-[10px] text-emerald-400 bg-emerald-500/[0.08] backdrop-blur-md px-2.5 py-0.5 rounded-full border border-emerald-500/20">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            REDIS: 12ms
+            REDIS 12ms
           </div>
         </div>
 
-        {/* Dashboard Metrics Mockup */}
-        <div className="relative z-10 grid grid-cols-3 gap-2 my-4">
-          <div className="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
-            <p className="text-[10px] font-mono text-zinc-400">LOAN PIPELINE</p>
-            <p className="text-sm sm:text-base font-bold font-mono text-white mt-1">ACTIVE</p>
-            <span className="text-[9px] text-zinc-400">PostgreSQL ACID</span>
+        {/* Minimalist Bento Metrics Grid */}
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-2.5 my-3.5">
+          {/* Primary Glass Tile: Loan Lifecycle */}
+          <div className="sm:col-span-7 p-3 rounded-xl bg-white/[0.03] backdrop-blur-md border border-white/[0.07] hover:border-emerald-500/30 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between gap-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+                <Activity className="w-3 h-3 text-emerald-400" />
+                Loan Pipeline
+              </span>
+              <span className="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
+                ACTIVE
+              </span>
+            </div>
+            <div>
+              <p className="text-base font-semibold tracking-tight text-white">
+                End-to-End Lifecycle
+              </p>
+              <div className="mt-2 h-1 w-full rounded-full bg-white/[0.06] overflow-hidden flex gap-0.5">
+                <span className="h-full w-[45%] rounded-full bg-emerald-400/80" />
+                <span className="h-full w-[32%] rounded-full bg-cyan-400/70" />
+                <span className="h-full w-[23%] rounded-full bg-zinc-500/60" />
+              </div>
+              <p className="mt-1.5 text-[10px] font-mono text-zinc-400">
+                Origination · EMI · Settlement
+              </p>
+            </div>
           </div>
-          <div className="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
-            <p className="text-[10px] font-mono text-zinc-400">EMI AMORTIZATION</p>
-            <p className="text-sm sm:text-base font-bold font-mono text-emerald-400 mt-1">CALCULATED</p>
-            <span className="text-[9px] text-zinc-400">Zero discrepancies</span>
+
+          {/* Secondary Glass Tile: Amortization */}
+          <div className="sm:col-span-5 p-3 rounded-xl bg-white/[0.03] backdrop-blur-md border border-white/[0.07] hover:border-cyan-500/30 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                EMI Engine
+              </span>
+              <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+            </div>
+            <div>
+              <p className="text-lg font-bold font-mono text-emerald-400 tracking-tight">
+                0.00%
+              </p>
+              <p className="text-[10px] text-zinc-400 mt-0.5">
+                Ledger discrepancy
+              </p>
+            </div>
           </div>
-          <div className="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
-            <p className="text-[10px] font-mono text-zinc-400">RECOVERY RECON</p>
-            <p className="text-sm sm:text-base font-bold font-mono text-cyan-400 mt-1">SYNCED</p>
-            <span className="text-[9px] text-zinc-400">Automated ledger</span>
+
+          {/* Bottom-Left Tile: ACID Storage */}
+          <div className="sm:col-span-5 p-3 rounded-xl bg-white/[0.025] backdrop-blur-md border border-white/[0.07] hover:border-white/20 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+                <Database className="w-3 h-3 text-zinc-300" />
+                Database
+              </span>
+            </div>
+            <div>
+              <p className="text-xs font-semibold font-mono text-white">
+                PostgreSQL ACID
+              </p>
+              <p className="text-[10px] text-zinc-400 mt-0.5">
+                Sequelize ORM
+              </p>
+            </div>
+          </div>
+
+          {/* Bottom-Right Tile: Background Jobs */}
+          <div className="sm:col-span-7 p-3 rounded-xl bg-white/[0.025] backdrop-blur-md border border-white/[0.07] hover:border-white/20 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between gap-2">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+              Automated Daemons
+            </span>
+            <div className="grid grid-cols-2 gap-1.5">
+              <div className="px-2 py-1.5 rounded-lg bg-black/30 border border-white/[0.05] flex items-center gap-1.5">
+                <FileCheck2 className="w-3 h-3 text-cyan-400 shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-[10px] font-mono text-zinc-200 truncate">Puppeteer</p>
+                  <p className="text-[9px] font-mono text-cyan-400">PDF Ready</p>
+                </div>
+              </div>
+              <div className="px-2 py-1.5 rounded-lg bg-black/30 border border-white/[0.05] flex items-center gap-1.5">
+                <Clock className="w-3 h-3 text-emerald-400 shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-[10px] font-mono text-zinc-200 truncate">Node-Cron</p>
+                  <p className="text-[9px] font-mono text-emerald-400">Scheduled</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* System Schema Stream */}
-        <div className="relative z-10 bg-black/40 rounded-lg p-2.5 border border-white/[0.04] font-mono text-[11px] space-y-1.5 text-zinc-400">
-          <div className="flex items-center justify-between text-[10px] text-zinc-400">
-            <span>[DB: PostgreSQL / Sequelize]</span>
-            <span className="text-emerald-400">Query OK</span>
-          </div>
-          <div className="text-zinc-300">
-            SELECT * FROM loans WHERE emi_status = &apos;pending_recovery&apos;
-          </div>
-          <div className="text-[10px] text-zinc-400 flex items-center gap-3">
-            <span>Puppeteer PDF: GENERATED</span>
-            <span>Node-Cron: SCHEDULED</span>
-          </div>
+        {/* Clean Footer Status */}
+        <div className="relative z-10 flex items-center justify-between pt-2.5 border-t border-white/[0.06] font-mono text-[10px] text-zinc-400">
+          <span>Recovery Recon · Synced</span>
+          <span className="text-emerald-400">RBAC Protected</span>
         </div>
       </div>
     );

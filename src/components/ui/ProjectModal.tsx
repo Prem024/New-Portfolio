@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Github, CheckCircle2, Layers, Cpu, AlertCircle } from 'lucide-react';
+import { X, ExternalLink, Github, CheckCircle2, Cpu, AlertCircle } from 'lucide-react';
 import { Project } from '../../types';
+import { ProjectMockup } from '../sections/ProjectMockup';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -32,7 +33,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#0e0f13] border border-white/10 p-6 sm:p-8 shadow-2xl text-white"
+            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#0e0f13] border border-white/10 p-6 sm:p-8 shadow-2xl text-white"
           >
             {/* Header */}
             <div className="flex items-start justify-between pb-6 border-b border-white/10">
@@ -82,54 +83,105 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
               </div>
             )}
 
-            {/* Description */}
-            <div className="mt-6">
-              <h4 className="text-xs uppercase font-mono tracking-wider text-zinc-400 mb-2">
-                Overview & Architecture
-              </h4>
-              <p className="text-zinc-300 leading-relaxed text-sm sm:text-base">
-                {project.detailedDescription}
-              </p>
-            </div>
-
-            {/* Key Features */}
-            {project.keyFeatures && project.keyFeatures.length > 0 && (
-              <div className="mt-6">
-                <h4 className="text-xs uppercase font-mono tracking-wider text-zinc-400 mb-3 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#10b981]" />
-                  Core Capabilities & Functional Highlights
-                </h4>
-                <ul className="grid grid-cols-1 gap-2.5">
-                  {project.keyFeatures.map((feature, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-3 text-sm text-zinc-300 p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.04]"
-                    >
-                      <span className="font-mono text-xs text-[#10b981] mt-0.5">0{idx + 1}.</span>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Architecture Highlights */}
-            {project.architectureHighlights && project.architectureHighlights.length > 0 && (
-              <div className="mt-6">
-                <h4 className="text-xs uppercase font-mono tracking-wider text-zinc-400 mb-3 flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-cyan-400" />
-                  Engineering Highlights
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {project.architectureHighlights.map((arch, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3 rounded-lg bg-zinc-900/60 border border-white/[0.06] text-xs text-zinc-300"
-                    >
-                      <p className="font-mono text-[11px] text-zinc-400 mb-1">Architecture #{idx + 1}</p>
-                      {arch}
+            {/* 2-Column Content: Website Screenshot/Preview (Left) + Description & Highlights (Right) */}
+            {project.architectureViews && project.architectureViews.length > 0 ? (
+              <div className="mt-6 space-y-8">
+                {project.architectureViews.map((view, viewIdx) => (
+                  <div
+                    key={viewIdx}
+                    className={`grid grid-cols-1 md:grid-cols-12 gap-6 items-start ${
+                      viewIdx > 0 ? 'pt-8 border-t border-white/[0.06]' : ''
+                    }`}
+                  >
+                    {/* Left Column: Rounded, Bordered Website Screenshot */}
+                    <div className="md:col-span-6">
+                      <div className="rounded-xl border border-white/10 bg-[#0a0b0f] overflow-hidden shadow-lg">
+                        <img
+                          src={view.screenshotUrl}
+                          alt={`${project.name} - ${view.title}`}
+                          className="w-full h-auto object-cover block"
+                        />
+                      </div>
                     </div>
-                  ))}
+
+                    {/* Right Column: Section Title, Description & Highlight Bullets */}
+                    <div className="md:col-span-6 space-y-4">
+                      <div>
+                        <h4 className="text-xs uppercase font-mono tracking-wider text-[#10b981] mb-2 flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#10b981]" />
+                          {view.title}
+                        </h4>
+                        <p className="text-zinc-300 leading-relaxed text-sm">
+                          {view.description}
+                        </p>
+                      </div>
+
+                      {view.highlights.length > 0 && (
+                        <ul className="space-y-2">
+                          {view.highlights.map((highlight, idx) => (
+                            <li
+                              key={idx}
+                              className="flex items-start gap-2.5 text-[13px] text-zinc-300 leading-snug"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] mt-1.5 shrink-0" />
+                              <span>{highlight}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                {/* Left Column: Rounded, Bordered Website Preview */}
+                <div className="md:col-span-6">
+                  <div className="rounded-xl border border-white/10 bg-[#0a0b0f] overflow-hidden shadow-lg">
+                    {project.screenshotUrl ? (
+                      <img
+                        src={project.screenshotUrl}
+                        alt={`${project.name} website screenshot`}
+                        className="w-full h-auto object-cover block"
+                      />
+                    ) : (
+                      <ProjectMockup type={project.previewType} title={project.name} />
+                    )}
+                  </div>
+                </div>
+
+                {/* Right Column: Concise Description + 3-4 Key Highlight Bullets */}
+                <div className="md:col-span-6 space-y-5">
+                  <div>
+                    <h4 className="text-xs uppercase font-mono tracking-wider text-zinc-400 mb-2">
+                      Overview &amp; Architecture
+                    </h4>
+                    <p className="text-zinc-300 leading-relaxed text-sm">
+                      {project.detailedDescription}
+                    </p>
+                  </div>
+
+                  {(project.keyFeatures?.length || project.architectureHighlights?.length) ? (
+                    <div>
+                      <h4 className="text-xs uppercase font-mono tracking-wider text-zinc-400 mb-3 flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#10b981]" />
+                        Key Highlights
+                      </h4>
+                      <ul className="space-y-2.5">
+                        {(project.keyFeatures ?? project.architectureHighlights ?? [])
+                          .slice(0, 4)
+                          .map((highlight, idx) => (
+                            <li
+                              key={idx}
+                              className="flex items-start gap-2.5 text-sm text-zinc-300 leading-snug"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] mt-2 shrink-0" />
+                              <span>{highlight}</span>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                  ) : null}
                 </div>
               </div>
             )}

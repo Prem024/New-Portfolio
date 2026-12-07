@@ -15,6 +15,13 @@ export interface Project {
   githubUrl?: string;
   demoUrl?: string;
   architectureHighlights?: string[];
+  screenshotUrl?: string;
+  architectureViews?: {
+    title: string;
+    screenshotUrl: string;
+    description: string;
+    highlights: string[];
+  }[];
   previewType: 'finance' | 'loan-lead' | 'grocery-stock' | 'techtales' | 'estate-ai';
 }
 
