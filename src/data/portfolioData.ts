@@ -101,7 +101,7 @@ export const PROJECTS: Project[] = [
       },
       {
         title: 'Accounting',
-        screenshotUrl: '/screenshots/trk-finance-accounting.png',
+        screenshotUrl: '/screenshots/trk-finance-accounting.jpg',
         description:
           'Developed an accounting module to manage and monitor financial transactions related to loan operations.',
         highlights: [
@@ -183,7 +183,7 @@ export const PROJECTS: Project[] = [
     architectureViews: [
       {
         title: 'Dashboard',
-        screenshotUrl: '/screenshots/lead-management-dashboard.png',
+        screenshotUrl: '/screenshots/lead-management-dashboard.jpg',
         description:
           'Developed a centralized dashboard to give administrators an immediate overview of lead volume, document collection progress, and recent applicant activity.',
         highlights: [
@@ -196,25 +196,25 @@ export const PROJECTS: Project[] = [
       },
       {
         title: 'Lead Management',
-        screenshotUrl: '/screenshots/lead-management-leads.png',
+        screenshotUrl: '/screenshots/lead-management-leads.jpg',
         description:
-          'Developed a structured lead directory interface to search, onboard, and monitor mortgage and finance loan applicants.',
+          'Developed a structured lead directory interface to search, onboard, and monitor mortgage, finance loan, and insurance applicants.',
         highlights: [
           'Displayed a searchable customer table showing contact information, Customer ID, email and phone details, application dates, and lead creators.',
-          'Added color-coded Application Status badges (Lead Generated, Document Pending) and loan Type tags (Mortgage & Protection, Finance Loan).',
+          'Added color-coded Application Status badges (Lead Generated, Document Pending) and loan Type tags (Mortgage & Protection, Finance Loan, Insurance).',
           'Implemented per-lead Document Email Reminder ON/OFF toggle switches to control automated follow-up notifications.',
           'Integrated an Add Lead trigger alongside row-level view and delete actions for streamlined pipeline management.',
         ],
       },
       {
         title: 'Customer Details & Document Center',
-        screenshotUrl: '/screenshots/lead-management-customer-details.png',
+        screenshotUrl: '/screenshots/lead-management-customer-details.jpg',
         description:
           'Developed a comprehensive customer profile and Document Center to inspect applicant records and manage submitted verification files.',
         highlights: [
           'Displayed a Personal Details summary card with company name, phone number, email address, Customer ID, application date, and creator attribution.',
           'Built a Document Center header featuring Uploaded/Pending status indicators, an Upload Documents button, a Select Action menu, and a Document Email Reminder toggle.',
-          'Organized Applicant Documents into category cards (ID - Passport, Address Proof, Payslips Job 1) with individual file previews and Uploaded status badges.',
+          'Organized Applicant Documents into category cards (ID - Passport, ID - Driving Lic, Address Proof) with individual file previews and Approved, Rejected, and Uploaded status badges.',
           'Integrated inline View, Approve, and Reject controls on each document category for rapid underwriting review.',
         ],
       },
@@ -224,9 +224,9 @@ export const PROJECTS: Project[] = [
         description:
           'Extended the customer review workspace with multi-category document verification and an internal reviewer comment thread.',
         highlights: [
-          'Supported additional verification sections including Payslips Job 2 and Other Document with per-file View links and category-level Approve / Reject actions.',
-          'Implemented an Add New Comment composer allowing administrators to post follow-up requests and underwriting notes directly on the application.',
-          'Displayed a timestamped Comments feed showing reviewer names, role badges ([Admin]), and specific document requests.',
+          'Supported additional verification sections including Proof of Deposit and multi-format attachments with per-file View links, status badges, and category-level Approve / Reject actions.',
+          'Implemented an Add New Comment composer allowing administrators and applicants to post follow-up requests and underwriting notes directly on the application.',
+          'Displayed a timestamped Comments feed showing participant names, role badges ([Admin]), and specific review notes.',
         ],
       },
       {
@@ -242,12 +242,12 @@ export const PROJECTS: Project[] = [
       },
       {
         title: 'Email Logs',
-        screenshotUrl: '/screenshots/lead-management-email-logs.png',
+        screenshotUrl: '/screenshots/lead-management-email-logs.jpg',
         description:
-          'Developed an Email Logs monitoring view to audit automated cron reminders and system-generated onboarding notifications.',
+          'Developed an Email Logs monitoring view to audit automated and manual onboarding and reminder notifications.',
         highlights: [
-          'Displayed recipient addresses, sender origins (System, System (Cron), or admin user), email subjects, and delivery status badges (Sent).',
-          'Categorized dispatches with Email Type tags including Lead Set Password, Document Upload Link, Employee Set Password, and All Documents Submitted.',
+          'Displayed recipient addresses, sender origins (System, Manual Script), email subjects, and delivery status badges (Sent).',
+          'Categorized dispatches with Email Type tags including Lead Set Password and Pending Documents Reminder.',
           'Added an HTML Preview summary column alongside quick view and resend action icons and Sent At timestamps for troubleshooting delivery.',
         ],
       },
